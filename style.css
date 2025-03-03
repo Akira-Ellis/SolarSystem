@@ -1,0 +1,38 @@
+.planet{
+    height: 25px;
+    width: 25px;
+    background-color:pink;
+    border-radius: 50%;
+    display: inline-block;
+
+}
+.sun
+{
+ background-color: yellow;
+ border-color: black;
+ border-style:solid;
+ border-width: 1px;
+}
+.object
+{
+    border-radius: 50%;
+    display: inline-block;
+    position:absolute;
+    margin:auto;
+
+}
+#Earth
+{
+    background-color: palevioletred;
+   left:100px;
+   top:400px;
+}
+#Sun
+{
+    left:1000px;
+    top:500px;
+}
+p1
+{
+font: 1em sans-serif;
+}
