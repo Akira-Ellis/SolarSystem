@@ -1,3 +1,4 @@
+var universalAcceleration=525960;
 const p_radii = [22,33,50,70,112,138,165,190]
 let p_radians = new Array(8).fill(0)
 const p_velocities = [1.607, 1.174,1,0.802, 0.434, 0.323, 0.228, 0.182]
@@ -33,13 +34,22 @@ class Solar_System_entity
         this.position[1]=this.element.style.top;
         this.position[0]=this.position[0].substring(0,this.position[0].length-2)
         this.position[1]=this.position[1].substring(0,this.position[1].length-2)
+        const line = document.createElement("line")
+        let fish = document.getElementById("svg")
+        fish.appendChild(line);
+        line.x1=this.position[0];
+        line.x2=this.position[0]+1;
+        line.y1=this.position[1];
+        line.y2=this.position[1];
+        line.style.strokeWidth=`${12}px`
+        line.style.stroke=`red`
         this.element.style.left=`${ Number(this.position[0])+Number(this.velocity[0])}px`
         this.element.style.top=`${Number(this.position[1])+Number(this.velocity[1])}px`
         console.log(this.velocity)
     }
     sizeMass()
     {
-        let logThing= Math.log2(this.mass)
+        let logThing= Math.log10(this.mass)
         let minScale=12;
         if (logThing>= minScale)
             {
@@ -93,11 +103,11 @@ class Solar_System_entity
                         let bodiesy=this.bodies[i+1].element.style.top;
                         bodiesx=bodiesx.substring(0,bodiesx.length-2)
                         bodiesy=bodiesy.substring(0,bodiesy.length-2)
-                        var radius = Math.sqrt(Math.pow(bodiesx-bodyx,2)+Math.pow(bodiesy-bodyy,2));
+                        var radius = Math.sqrt(Math.pow(bodiesx-bodyx,2)+Math.pow(bodiesy-bodyy,2))*10000000000000;
                        // console.log(bodiesx);
                         //console.log(bodiesx+body.element.style.left);
 
-                        var force = (body.mass*this.bodies[i+1].mass)/Math.pow(radius,2)
+                        var force = (gravConst*body.mass*this.bodies[i+1].mass)/Math.pow(radius,2)
                         let dirX=Math.sign(bodiesx-bodyx)*1;
                         let dirY=Math.sign(bodiesy-bodyy)*1;                       
                         var radian=Math.atan(Math.abs(bodyy-bodiesy)/Math.abs(bodyx-bodiesx))
@@ -105,16 +115,15 @@ class Solar_System_entity
                         const acceleration= [];
                         acceleration[0]=acc*Math.cos(radian)*dirX;
                         acceleration[1]=acc*Math.sin(radian)*dirY;
-                        body.velocity[0]+=acceleration[0];
-                        body.velocity[1]+=acceleration[1];
+                        body.velocity[0]+=acceleration[0]*universalAcceleration;
+                        body.velocity[1]+=acceleration[1]*universalAcceleration;
                         acc=force/this.bodies[i+1].mass;
                         const accelerationo= [];
                         accelerationo[0]=acc*Math.cos(90-radian)*-dirX;
                         accelerationo[1]=acc*Math.sin(90-radian)*-dirY;
-                        this.bodies[i+1].velocity[0]+=accelerationo[0];
-                        this.bodies[i+1].velocity[1]+=accelerationo[1];
+                        this.bodies[i+1].velocity[0]+=accelerationo[0]*universalAcceleration;
+                        this.bodies[i+1].velocity[1]+=accelerationo[1]*universalAcceleration;
                     }
-                    check--;
             })
     }
 
@@ -131,8 +140,11 @@ class Sun extends Solar_System_entity
 Solar = new Solar_System();
 const planets = document.querySelectorAll('.planet');
 const thingo = document.getElementById("Earth");
-Earth = new Planet(1,[600,500],[0,4],document.getElementById("Earth"),Solar);
-Sun_the = new Sun(10000 ,[1000,500],[0,0],document.getElementById("Sun"),Solar);
+Earth = new Planet(5800000000000000000000000,[850,500],[0,0.00000003*universalAcceleration],document.getElementById("Earth"),Solar);
+Mercury = new Planet(330100000000000000000000,[942,500],[0,0.000000047*universalAcceleration],document.getElementById("Mercury"),Solar);
+Mars = new Planet(641700000000000000000000,[773,500],[0,0.000000024*universalAcceleration],document.getElementById("Mars"),Solar);
+Venus = new Planet(4867000000000000000000000,[891,500],[0,0.000000035*universalAcceleration],document.getElementById("Venus"),Solar);
+Sun_the = new Sun(198900000000000000000000000000 ,[1000,500],[0,0],document.getElementById("Sun"),Solar);
 //Sun_2 = new Sun(10000,[1500,500],[0,0],document.getElementById("Sun2"),Solar);
 setInterval( ()=>
     {
