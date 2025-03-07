@@ -1,4 +1,6 @@
-
+const canvas=document.getElementById("myCanvas")
+const ctx = canvas.getContext("2d");
+ctx.fillStyle = "white";
 var ms_to_md=86400;
 var m_to_px=1000000000;
 
@@ -45,7 +47,8 @@ class Solar_System_entity
         this.position[0]=this.position[0].substring(0,this.position[0].length-2)
         this.position[1]=this.position[1].substring(0,this.position[1].length-2)
 
-        if(!this.hasOrbited&&this.n!="Sun")
+        ctx.fillRect(this.position[0],this.position[1],1,1)
+        /*if(!this.hasOrbited&&this.n!="Sun")
         {
             const para = document.createElement("span");
             para.style.position="absolute"
@@ -64,10 +67,10 @@ class Solar_System_entity
 
             para.style.left=`${bodiesx1+(bodiesx/2)}px`
             para.style.top=`${bodiesy1+(bodiesy/2)}px`
-            para.style.backgroundColor="white   "
+            para.style.backgroundColor="white"
 
             document.body.appendChild(para)
-        }
+        }*/
         //sets velocity information, converting from m/y to px/y
         this.element.style.left=`${ Number(this.position[0])+Number(this.velocity[0])/m_to_px}px`
         this.element.style.top=`${Number(this.position[1])+Number(this.velocity[1])/m_to_px}px`
