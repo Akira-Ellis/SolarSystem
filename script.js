@@ -28,6 +28,11 @@ class Solar_System_entity
         element.style.left =`${position[0]}px`
         element.style.top =`${position[1]}px`
         this.n=n;
+        this.hasOrbited=false;
+        let temp= velocity[1]/ms_to_md
+        this.timeThingy= (2*Math.PI*(4500-position[0])*m_to_px)/(temp)
+        this.timeThingy=this.timeThingy/60**2
+        this.timeCounter=0;
 
     }
     /**Code to move the planets, run every millisecond */
@@ -39,20 +44,39 @@ class Solar_System_entity
         //removes px from the information
         this.position[0]=this.position[0].substring(0,this.position[0].length-2)
         this.position[1]=this.position[1].substring(0,this.position[1].length-2)
-        /*const line = document.createElement("line")
-        let fish = document.getElementById("svg")
-        fish.appendChild(line);
-        line.x1=this.position[0];
-        line.x2=this.position[0]+1;
-        line.y1=this.position[1];
-        line.y2=this.position[1];
-        line.style.strokeWidth=`${12}px`
-        line.style.stroke=`red`*/
-       
+
+        if(!this.hasOrbited&&this.n!="Sun")
+        {
+            const para = document.createElement("span");
+            para.style.position="absolute"
+            para.style.borderRadius=`${50}%`
+            para.style.height=`${1}px`
+            para.style.width=`${1}px`
+
+            let bodiesx=this.element.style.width;
+            let bodiesy=this.element.style.height;
+            bodiesx=Number(bodiesx.substring(0,bodiesx.length-2))
+            bodiesy=Number(bodiesy.substring(0,bodiesy.length-2))
+            let bodiesx1=this.element.style.left;
+            let bodiesy1=this.element.style.top;
+            bodiesx1=Number(bodiesx1.substring(0,bodiesx1.length-2))
+            bodiesy1=Number(bodiesy1.substring(0,bodiesy1.length-2))
+
+            para.style.left=`${bodiesx1+(bodiesx/2)}px`
+            para.style.top=`${bodiesy1+(bodiesy/2)}px`
+            para.style.backgroundColor="white   "
+
+            document.body.appendChild(para)
+        }
         //sets velocity information, converting from m/y to px/y
         this.element.style.left=`${ Number(this.position[0])+Number(this.velocity[0])/m_to_px}px`
         this.element.style.top=`${Number(this.position[1])+Number(this.velocity[1])/m_to_px}px`
-        console.log(this.velocity + " "+ this.element)
+        this.timeCounter+=24;
+        //console.log(this.velocity + " "+ this.element)
+        if (this.timeCounter>this.timeThingy)
+            {
+                this.hasOrbited=true;
+            }
     }
 
     //sizes the planets logarithmically based on mass
@@ -166,17 +190,17 @@ class Sun extends Solar_System_entity
 Solar = new Solar_System();
 const planets = document.querySelectorAll('.planet');
 const thingo = document.getElementById("Earth");
-Earth = new Planet(5960000000000000000000000,[3851.3,2000],[0,30000*ms_to_md],document.getElementById("Earth"),Solar,"Earth");
-Mercury = new Planet(330100000000000000000000,[3942,2000],[0,47870*ms_to_md],document.getElementById("Mercury"),Solar,"Mercury");
-Mars = new Planet(641700000000000000000000,[3773,2000],[0,24000*ms_to_md],document.getElementById("Mars"),Solar,"Mars");
-Venus = new Planet(4867000000000000000000000,[3891,2000],[0,35000*ms_to_md],document.getElementById("Venus"),Solar,"Venus");
-Jupiter = new Planet(1898000000000000000000000000,[3300.1,2000],[0,13007*ms_to_md],document.getElementById("Jupiter"),Solar,"Jupiter");
-Saturn = new Planet(568300000000000000000000000,[2600,2000],[0,9690*ms_to_md],document.getElementById("Saturn"),Solar,"Saturn");
-Uranus = new Planet(86810000000000000000000000,[1100,2000],[0,6810*ms_to_md],document.getElementById("Uranus"),Solar,"Uranus");
-Neptune = new Planet(102400000000000000000000000,[-500,2000],[0,5430*ms_to_md],document.getElementById("Neptune"),Solar,"Neptune");
-Sun_the = new Sun(1989000000000000000000000000000 ,[4000,2000],[0,0],document.getElementById("Sun"),Solar,"Sun");
+Earth = new Planet(5960000000000000000000000,[4351.3,4500],[0,30000*ms_to_md],document.getElementById("Earth"),Solar,"Earth");
+Mercury = new Planet(330100000000000000000000,[4442,4500],[0,47870*ms_to_md],document.getElementById("Mercury"),Solar,"Mercury");
+Mars = new Planet(641700000000000000000000,[4273,4500],[0,24000*ms_to_md],document.getElementById("Mars"),Solar,"Mars");
+Venus = new Planet(4867000000000000000000000,[4391,4500],[0,35000*ms_to_md],document.getElementById("Venus"),Solar,"Venus");
+Jupiter = new Planet(1898000000000000000000000000,[3800.1,4500],[0,13007*ms_to_md],document.getElementById("Jupiter"),Solar,"Jupiter");
+Saturn = new Planet(568300000000000000000000000,[3100,4500],[0,9690*ms_to_md],document.getElementById("Saturn"),Solar,"Saturn");
+Uranus = new Planet(86810000000000000000000000,[1600,4500],[0,6810*ms_to_md],document.getElementById("Uranus"),Solar,"Uranus");
+Neptune = new Planet(102400000000000000000000000,[0,4500],[0,5430*ms_to_md],document.getElementById("Neptune"),Solar,"Neptune");
+Sun_the = new Sun(1989000000000000000000000000000 ,[4500,4500],[0,0],document.getElementById("Sun"),Solar,"Sun");
 //Sun_2 = new Sun(10000000000000000000000000000000,[1500,500],[0,0],document.getElementById("Sun2"),Solar,"Sun 2");
 setInterval( ()=>
     {
         Solar.UpdateAll();
-    },50);
+    },1);
