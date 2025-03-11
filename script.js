@@ -202,8 +202,19 @@ Saturn = new Planet(568300000000000000000000000,[3100,4500],[0,9690*ms_to_md],do
 Uranus = new Planet(86810000000000000000000000,[1600,4500],[0,6810*ms_to_md],document.getElementById("Uranus"),Solar,"Uranus");
 Neptune = new Planet(102400000000000000000000000,[0,4500],[0,5430*ms_to_md],document.getElementById("Neptune"),Solar,"Neptune");
 Sun_the = new Sun(1989000000000000000000000000000 ,[4500,4500],[0,0],document.getElementById("Sun"),Solar,"Sun");
-//Sun_2 = new Sun(10000000000000000000000000000000,[1500,500],[0,0],document.getElementById("Sun2"),Solar,"Sun 2");
+//Moon = new Planet(73480000000000000000000,[])
+//Sun_2 = new Sun(19890000000000000000000000000000,[5500,5000],[0,3000000000],document.getElementById("Sun2"),Solar,"Sun 2");
 setInterval( ()=>
     {
         Solar.UpdateAll();
     },1);
+
+function click()
+{
+    document.addEventListener('click',function(event)
+{
+    var target = event.target
+    ctx.fillRect(event.pageX,event.pageY,2,2)
+})
+}
+click()
