@@ -21,9 +21,7 @@ class Solar_System_entity
         
         this.mass=mass;
         this.position =position;
-        this.velocity=[];
-        this.velocity[0]= velocity[0];
-        this.velocity[1]= velocity[1];
+        this.velocity=velocity;
         this.element=element;
         system.AddBody(this);
         this.sizeMass();
@@ -46,8 +44,7 @@ class Solar_System_entity
         //removes px from the information
         this.position[0]=this.position[0].substring(0,this.position[0].length-2)
         this.position[1]=this.position[1].substring(0,this.position[1].length-2)
-
-        ctx.fillRect(this.position[0],this.position[1],1,1)
+        ctx.fillRect(this.position[0],this.position[1],4,4)
         /*if(!this.hasOrbited&&this.n!="Sun")
         {
             const para = document.createElement("span");
